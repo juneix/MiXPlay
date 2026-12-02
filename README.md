@@ -22,23 +22,24 @@ MiXPlay 与苹果、小米公司无关，作为局域网音频中枢必须在 NA
 
 ### 📊 音频方案对比
 
-| 对比维度 | MiXPlay | AirPlay 1| AirPlay 2 | DLNA | 小米妙播 |
+| 对比维度 | MiXPlay | AirPlay 1 | AirPlay 2 | DLNA | 小米妙播 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **系统级音频投射** | ☑️ 支持 | ✅ 苹果 | ✅ 苹果 | ❌ 部分 App |  ✅ 小米 |
+| **系统级音频投射** | ☑️ 支持 | ✅ 苹果 | ✅ 苹果 | ❌ 部分 App | ✅ 小米 |
 | **多房间同步播放** | ✅ 支持 | ☑️ 仅限 iTunes | ✅ 支持 | ❌ 不支持 | ✅ 支持 |
 | **音频通信链路** | ☑️ 同步串流 | ☑️ 同步串流 | ✅ 独立协同 | ☑️ 分离遥控 | ✅ 独立协同 |
-| **小爱音箱** | ✅ 全系音箱* | ☑️ Sound 系列  | ☑️ Sound 系列 | ☑️ 部分音箱 | ☑️ 部分音箱 |
-| **OwnTone** | ✅ 支持 | ✅ 支持  | ✅ 支持| ✅ 支持 | ❌ 不支持 |
-| **通用安卓*** | ✅ 支持 | ❌ 不支持  | ❌ 不支持 | ✅ 支持 | ❌ 不支持  |
-| **硬件加密门槛** |  ✅ 无门槛 | ☑️ 苹果授权 | ☑️ 苹果授权 | ✅ 无门槛 | 🔒 小米独占 |
+| **小爱音箱** | ✅ 全系音箱* | ☑️ Sound 系列 | ☑️ Sound 系列 | ☑️ 部分音箱 | ☑️ 部分音箱 |
+| **DLNA** | ✅ 支持 | ❌ 不支持 | ❌ 不支持 | / | ❌ 不支持 |
+| **OwnTone** | ✅ 支持 | ✅ 支持 | ✅ 支持 | ✅ 支持 | ❌ 不支持 |
+| **通用安卓** | ✅ 支持 | ❌ 不支持 | ❌ 不支持 | ✅ 支持 | ❌ 不支持 |
+| **硬件加密门槛** | ✅ 无门槛 | ☑️ 苹果授权 | ☑️ 苹果授权 | ✅ 无门槛 | 🔒 小米独占 |
 
 > 🔊 **MiXPlay 支持音箱列表** ➡️ [点我跳转查看](./speaker.md)
 
-### 🤖 手机平板特殊玩法
-- 接收端，安卓使用[FusionPlay-Android](https://github.com/rosienosiesie/FusionPlay-Android)，支持 AirPlay2、小米妙播、DLNA 接收功能
-- 发射端，安卓使用[centuryplay](https://github.com/g8row/centuryplay)，安卓 10+ 支持串流系统音频到 AirPlay 音箱
-- 发射端，鸿蒙使用[音桥·阿西西](https://appgallery.huawei.com/app/detail?id=cn.axi.audio)，支持串流系统音频到 AirPlay 音箱
-
+### 🤖 特殊兼容玩法
+- 接收端，安卓使用 [FusionPlay-Android](https://github.com/rosienosiesie/FusionPlay-Android)，支持 AirPlay2、小米妙播、DLNA 接收功能
+- 发射端：
+  - 安卓使用 [centuryplay](https://github.com/g8row/centuryplay)，安卓 10+ 支持串流系统音频到 AirPlay 音箱
+  - 鸿蒙使用 [音桥·阿西西](https://appgallery.huawei.com/app/detail?id=cn.axi.audio)，支持串流系统音频到 AirPlay 音箱
 
 ### 🎵 音频格式支持
 
@@ -122,19 +123,23 @@ uv tool install --python 3.12 mixplay-hub
 
 打开终端输入 `mixplay-desktop`，自动后台运行，系统托盘可快速打开控制台、查看日志或退出。
 
+> ⚠️ **Linux 无头环境要求**：  
+> Linux 无头服务器 / NAS / Docker 容器若需使用物理声卡输出，**必须先安装 ALSA 工具链**：`sudo apt install alsa-utils`（以获得底层 `aplay` 支持）或映射 `devices: - /dev/snd:/dev/snd`
+
 
 ## 🎈 版本区别
 
 飞牛 fpk 和桌面端 uv 版本，正常重装系统，唯一机器码不变 (虚拟机、更换主板等除外)，Docker 版本请正确挂载 `/sys/class/dmi/id`。
 
 
-| 功能 | 普通用户 | 头号玩家 |
-| :---: | :---: | :---: |
-| Audio Hub 音频中枢 | ☑️ | ✅ |
-| 小米音箱➡️AirPlay1 | ☑️ | ✅ |
-| 服务端音箱➡️AirPlay1、妙播、DLNA | ☑️ | ✅ |
-| AirPlay2 | ❌ | ✅ |
-| 全屋播放、串流节点 | ❌  | ✅ |
+| 功能 | 普通用户 | 头号玩家 | 备注 |
+| :--- | :---: | :---: | :--- |
+| Audio Hub 音频中枢 | ☑️ | ✅ | 统一调度音频分发与多端延迟对齐 |
+| 小米、DLNA 音箱 ➡️ AirPlay 1 | ☑️ | ✅ | 勾选的音箱启用独立 AirPlay 1 接收端 |
+| 服务端音箱 ➡️ AirPlay 1 / 妙播 / DLNA | ☑️ | ✅ | 普通模式下的小米妙播固定输出至服务端声卡；受逆向协议限制，单机单 IP 仅能模拟 1 个妙播设备（暂不做 macvlan 多开） |
+| 服务端、小米、DLNA 音箱 ➡️ AirPlay 2 | ❌ | ✅ | 启用 AirPlay 2 接收端，提升苹果设备连接与缓冲体验，支持原生多房间播放 |
+| 全屋播放，串流节点（PWA、APK） | ❌ | ✅ | 支持通过 AirPlay / 小米妙播 / DLNA 统一带动多台音箱；全屋分组可实时加入或退出 n 台音箱 |
+| AirPlay 1 发送端 | ❌ | ✅ | 通过 MiXPlay 统一调度正版 AirPlay 音箱  |
 
 ### 📢 上游鸣谢与合规说明
 
