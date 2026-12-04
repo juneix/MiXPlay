@@ -78,49 +78,7 @@ if [ "$1" = "--uninstall" ] || [ "$1" = "uninstall" ]; then
     exit 0
 fi
 
-# ==================== 2. FFmpeg 检测与选择 ====================
-if command -v ffmpeg >/dev/null 2>&1; then
-    echo -e "${GREEN}✓ 已检测到系统已安装 FFmpeg${NC}"
-else
-    echo -e "${YELLOW}[!] 检测到系统未安装 FFmpeg 音频工具。${NC}"
-    echo -n "👉 是否安装 FFmpeg？[y/N] (回车默认 N): "
-    read -r INSTALL_FFMPEG < /dev/tty 2>/dev/null || read -r INSTALL_FFMPEG || true
-    INSTALL_FFMPEG="${INSTALL_FFMPEG:-n}"
-    echo ""
-
-    if [ "$INSTALL_FFMPEG" = "y" ] || [ "$INSTALL_FFMPEG" = "Y" ]; then
-        echo -e "正在安装 FFmpeg..."
-        if command -v apk >/dev/null 2>&1; then # Alpine
-            apk add --no-cache ffmpeg
-        elif command -v apt-get >/dev/null 2>&1; then # Debian / Ubuntu
-            if [ "$(id -u)" -ne 0 ]; then
-                sudo apt-get update && sudo apt-get install -y ffmpeg
-            else
-                apt-get update && apt-get install -y ffmpeg
-            fi
-        elif command -v dnf >/dev/null 2>&1; then # Fedora / RHEL
-            if [ "$(id -u)" -ne 0 ]; then sudo dnf install -y ffmpeg; else dnf install -y ffmpeg; fi
-        elif command -v yum >/dev/null 2>&1; then # CentOS
-            if [ "$(id -u)" -ne 0 ]; then sudo yum install -y ffmpeg; else yum install -y ffmpeg; fi
-        elif command -v pacman >/dev/null 2>&1; then # Arch Linux
-            if [ "$(id -u)" -ne 0 ]; then sudo pacman -Sy --noconfirm ffmpeg; else pacman -Sy --noconfirm ffmpeg; fi
-        elif command -v pkg >/dev/null 2>&1; then # Termux
-            pkg install -y ffmpeg
-        elif command -v brew >/dev/null 2>&1; then # macOS Homebrew
-            brew install ffmpeg
-        else
-            echo -e "${YELLOW}[!] 无法识别包管理器，请后续手动安装: sudo apt install ffmpeg${NC}"
-        fi
-
-        if command -v ffmpeg >/dev/null 2>&1; then
-            echo -e "${GREEN}✓ FFmpeg 安装成功！${NC}"
-        fi
-    else
-        echo -e "${YELLOW}[i] 已跳过 FFmpeg 安装。${NC}"
-    fi
-fi
-
-# ==================== 3. 极速包管理器 uv 检测与安装 ====================
+# ==================== 2. 极速包管理器 uv 检测与安装 ====================
 if ! command -v uv >/dev/null 2>&1 && [ ! -f "$HOME/.local/bin/uv" ] && [ ! -f "$HOME/.cargo/bin/uv" ]; then
     echo -e "正在安装极速包管理器 uv..."
     curl -LsSf https://astral.sh/uv/install.sh | sh 2>/dev/null || curl -LsSf "${GH_PROXY}https://raw.githubusercontent.com/astral-sh/uv/main/assets/install/install.sh" | sh 2>/dev/null || true
@@ -136,7 +94,7 @@ fi
 
 echo -e "${GREEN}✓ uv 就绪: $(uv --version)${NC}"
 
-# ==================== 4. 安装 mixplay-hub ====================
+# ==================== 3. 安装 mixplay-hub ====================
 echo -e "正在安装 ${GREEN}mixplay-hub${NC}..."
 
 # 直接使用 uv tool install 安装
@@ -157,7 +115,7 @@ if [ -n "$USER_BIN" ] && [ -f "$USER_BIN" ]; then
     fi
 fi
 
-# ==================== 5. 注册后台自启服务或桌面快捷方式 ====================
+# ==================== 4. 注册后台自启服务或桌面快捷方式 ====================
 OS="$(uname -s)"
 if [ "$OS" = "Linux" ] && command -v systemctl >/dev/null 2>&1 && [ -d "/run/systemd/system" ]; then
     echo -n "👉 是否开机自启动 MiXPlay？[Y/n] (回车默认 Y): "
@@ -188,7 +146,7 @@ EOF_MAC
     fi
 fi
 
-# ==================== 6. 完成提示 ====================
+# ==================== 5. 完成提示 ====================
 get_local_ip() {
     local ip=""
     # 1. 优先通过系统路由表获取主力出口 IP
