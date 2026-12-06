@@ -15,7 +15,7 @@
 
 <br/>
 
-<img src="./img/rooms.svg" width="720" alt="MiXPlay 全屋多房间音频流转">
+<img src="./img/rooms.svg" width="720" alt="MiXPlay 多房间场景">
 
 <br/>
 
@@ -57,7 +57,7 @@ MiXPlay（隔空妙播）是一个面向局域网的`开放式音频中枢`，�
 
 ## 🎯 你适合怎么玩？
 
-<img src="./img/pipeline.svg" alt="MiXPlay 音频流转链路：多协议输入经 AudioHub 中枢分发至五类输出端" width="100%">
+<img src="./img/pipeline.svg" alt="MiXPlay 音频链路" width="100%">
 
 <br/>
 
@@ -100,7 +100,7 @@ MiXPlay 与苹果、小米公司无关，作为局域网音频中枢必须运行
 </thead>
 <tbody>
 <tr>
-<td width="50%" align="center" valign="middle"><img src="./img/cast-ios.webp" alt="苹果隔空播放" width="175"/></td>
+<td width="50%" align="center" valign="middle"><img src="./img/cast-ios.webp" alt="隔空播放" width="175"/></td>
 <td width="50%" align="center" valign="middle"><img src="./img/cast-mi.webp" alt="小米妙播" width="178"/></td>
 </tr>
 </tbody>
@@ -118,7 +118,7 @@ MiXPlay 与苹果、小米公司无关，作为局域网音频中枢必须运行
 <tbody>
 <tr>
 <td width="50%" align="center" valign="middle"><img src="./img/pod-1.webp" alt="网页音箱" width="368"/></td>
-<td width="50%" align="center" valign="middle"><img src="./img/pod-2.webp" alt="手机串流节点" width="153"/></td>
+<td width="50%" align="center" valign="middle"><img src="./img/pod-2.webp" alt="全屋遥控器" width="153"/></td>
 </tr>
 </tbody>
 </table>
