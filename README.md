@@ -34,8 +34,6 @@ MiXPlay（隔空妙播）是一个面向局域网的`开放式音频中枢`，�
 
 ![mixplay-1.webp](./img/mixplay-1.webp)
 
----
-
 ## ✨ 功能特色
 
 <table>
@@ -91,7 +89,7 @@ MiXPlay 与苹果、小米公司无关，作为局域网音频中枢必须运行
 </tbody>
 </table>
 
-### 📱 手机投屏
+### 📱 原生系统入口
 
 <table>
 <thead>
@@ -130,21 +128,22 @@ MiXPlay 与苹果、小米公司无关，作为局域网音频中枢必须运行
 ## 🚀 快速开始
 
 MiXPlay 目前支持以下主流平台和架构：
+
 | 平台/架构 |  x86_64 | arm64 |
 | :---: | :---: | :---: |
-| Linux/NAS | ✅ | ✅ |
+| Linux | ✅ | ✅ |
 | macOS | ❌ | ✅ |
 | Windows | ✅ | ❌ |
 
 ### 1、NAS（飞牛 & Docker）
-飞牛商店【🔍MiXPlay - 隔空妙播】，其他 NAS 可使用 Docker 版（支持 Docker Hub 与 GHCR）
-> 2026.10.8 飞牛商店审核中暂未上架，可加群获取内测版 fpk 文件手动安装
+飞牛商店【🔍MiXPlay - 隔空妙播】，其他 NAS 可使用 Docker 版
+> 2026.12.6 飞牛商店审核中，可加群获取内测版 fpk 文件手动安装
 
 ```yaml
 services:
   mixplay:
     image: juneix/mixplay                  # Docker Hub
-    # image: ghcr.io/juneix/mixplay        # GitHub Container Registry (GHCR)
+    # image: ghcr.io/juneix/mixplay        # GitHub源
     # image: docker.1ms.run/juneix/mixplay # 国内镜像加速
     container_name: mixplay
     network_mode: host
@@ -181,8 +180,6 @@ uv tool install --python 3.12 mixplay-hub
 ---
 
 ## 🎈 版本区别
-
-飞牛 fpk 和桌面端 uv 版本，正常重装系统，唯一机器码不变 (虚拟机、更换主板等除外)，Docker 版本请正确挂载 `/sys/class/dmi/id`。
 
 | 功能 | 普通用户 | 头号玩家 | 备注 |
 | :--- | :---: | :---: | :--- |

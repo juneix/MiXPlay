@@ -1,5 +1,5 @@
 .DS_Store
 .cloudflare/
-.test/
+test/
 .codeartsdoer/
 changelog.md
