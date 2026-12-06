@@ -175,7 +175,7 @@ uv tool install --python 3.12 mixplay-hub
 打开终端输入 `mixplay-desktop`，自动后台运行，系统托盘可快速打开控制台、查看日志或退出。
 
 > ⚠️ **Linux 无头环境要求**：  
-> Linux 无头服务器 / NAS / Docker 容器若需使用物理声卡输出，**必须先安装 ALSA 工具链**：`sudo apt install alsa-utils`（以获得底层 `aplay` 支持），且 Docker 需映射 `/dev/snd:/dev/snd`。
+> Linux 无头服务器 / NAS / Docker 容器若需使用物理声卡输出，**必须先安装 ALSA 音频驱动**：`sudo apt install alsa-utils`，且 Docker 需映射 `/dev/snd:/dev/snd`。
 
 ---
 
