@@ -1,0 +1,302 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 610" width="1120" height="610" role="img" aria-label="MiXPlay 8820 控制台风格音频链路图">
+  <defs>
+    <!-- 8820 控制台点阵画布背景 -->
+    <pattern id="dotGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="rgba(23,33,43,0.16)"/>
+    </pattern>
+    <linearGradient id="pageBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8f2ea"/>
+      <stop offset="100%" stop-color="#f4efe6"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    svg {
+      font-family: 'Avenir Next', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .panel {
+      fill: #fffcf7;
+      stroke: rgba(23,33,43,0.10);
+      stroke-width: 1.2;
+      rx: 18;
+    }
+    .canvas {
+      fill: #fffdf9;
+      stroke: rgba(23,33,43,0.10);
+      stroke-width: 1;
+      rx: 12;
+    }
+    .node {
+      fill: #fffcf7;
+      stroke: rgba(23,33,43,0.16);
+      stroke-width: 1.2;
+      rx: 10;
+    }
+    .node-airplay { stroke: #3b82f6; }
+    .node-miplay { stroke: #f97316; }
+    .node-dlna { stroke: #a855f7; }
+    .node-hub { stroke: #237a57; stroke-width: 1.5; }
+    .node-group { stroke: #06b6d4; }
+    .subblock {
+      fill: #fffdf9;
+      stroke: rgba(23,33,43,0.10);
+      stroke-width: 1;
+      rx: 7;
+    }
+    .group-box {
+      fill: rgba(6,182,212,0.04);
+      stroke: rgba(6,182,212,0.55);
+      stroke-width: 1.2;
+      stroke-dasharray: 5 4;
+      rx: 12;
+    }
+    .title { fill: #17212b; font-size: 13px; font-weight: 600; }
+    .meta { fill: #566371; font-size: 11px; }
+    .col-hdr { fill: #566371; font-size: 11px; font-weight: 700; letter-spacing: 0.6px; }
+
+    /* 8820 同款虚线流动动画 */
+    @keyframes mixplayFlowDash {
+      to { stroke-dashoffset: -20; }
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .eq-bar {
+      fill: #237a57;
+      opacity: 0.82;
+    }
+
+    .edge-airplay {
+      fill: none; stroke: #3b82f6; stroke-width: 1.85; stroke-dasharray: 5 5;
+      animation: mixplayFlowDash 0.85s linear infinite;
+    }
+    .edge-miplay {
+      fill: none; stroke: #f97316; stroke-width: 1.85; stroke-dasharray: 5 5;
+      animation: mixplayFlowDash 0.85s linear infinite;
+    }
+    .edge-dlna {
+      fill: none; stroke: #a855f7; stroke-width: 1.85; stroke-dasharray: 5 5;
+      animation: mixplayFlowDash 0.85s linear infinite;
+    }
+    .edge-idle {
+      fill: none; stroke: rgba(23,33,43,0.18); stroke-width: 1.1;
+    }
+    .edge-group {
+      fill: none; stroke: #06b6d4; stroke-width: 1.85; stroke-dasharray: 5 5;
+      animation: mixplayFlowDash 0.85s linear infinite;
+    }
+    .dot-live { animation: dotPulse 1.8s ease-in-out infinite; }
+  </style>
+
+  <!-- 外层暖米色底板 -->
+  <rect width="1120" height="610" rx="20" fill="url(#pageBg)"/>
+  <circle cx="140" cy="40" r="180" fill="rgba(219,95,40,0.08)"/>
+  <circle cx="980" cy="40" r="160" fill="rgba(35,122,87,0.07)"/>
+
+  <!-- 控制台主面板 -->
+  <rect x="18" y="18" width="1084" height="574" class="panel"/>
+
+  <!-- 顶部标题栏 (复刻 #pipeline-card 顶栏) -->
+  <g transform="translate(36, 36)">
+    <circle cx="7" cy="6" r="2.5" fill="none" stroke="#db5f28" stroke-width="1.8"/>
+    <circle cx="7" cy="18" r="2.5" fill="none" stroke="#db5f28" stroke-width="1.8"/>
+    <circle cx="17" cy="9" r="2.5" fill="none" stroke="#db5f28" stroke-width="1.8"/>
+    <path d="M7 8.5V15.5M17 11.5C17 14 13 15 9.5 15" fill="none" stroke="#db5f28" stroke-width="1.8" stroke-linecap="round"/>
+
+    <text x="28" y="16" fill="#17212b" font-size="15" font-weight="700">音频链路</text>
+    <rect x="98" y="2" width="60" height="18" rx="9" fill="rgba(35,122,87,0.10)"/>
+    <text x="128" y="14" text-anchor="middle" fill="#237a57" font-size="10.5" font-weight="600" class="mono">playing</text>
+
+    <!-- 右上角模拟工具栏按钮 -->
+    <g transform="translate(920, -2)">
+      <rect x="0" y="0" width="28" height="24" rx="7" fill="#fffdf9" stroke="rgba(23,33,43,0.12)"/>
+      <text x="14" y="16" text-anchor="middle" fill="#566371" font-size="13">-</text>
+      <rect x="33" y="0" width="44" height="24" rx="7" fill="#fffdf9" stroke="rgba(23,33,43,0.12)"/>
+      <text x="55" y="15.5" text-anchor="middle" fill="#566371" font-size="10.5" class="mono">100%</text>
+      <rect x="82" y="0" width="28" height="24" rx="7" fill="#fffdf9" stroke="rgba(23,33,43,0.12)"/>
+      <text x="96" y="16" text-anchor="middle" fill="#566371" font-size="13">+</text>
+    </g>
+  </g>
+
+  <!-- 内部点阵画布 -->
+  <rect x="34" y="70" width="1052" height="506" class="canvas"/>
+  <rect x="34" y="70" width="1052" height="506" rx="12" fill="url(#dotGrid)"/>
+
+  <!-- 列标题 -->
+  <text x="172" y="98" text-anchor="middle" class="col-hdr">输入源 · INGEST</text>
+  <text x="546" y="98" text-anchor="middle" class="col-hdr">音频中枢 · AUDIOHUB</text>
+  <text x="932" y="98" text-anchor="middle" class="col-hdr">播放设备 · EGRESS</text>
+
+  <!-- 连线：输入 -> AudioHub -->
+  <path d="M 290 187 C 352 187, 368 306, 422 306" class="edge-airplay"/>
+  <path d="M 290 281 C 352 281, 368 324, 422 324" class="edge-miplay"/>
+  <path d="M 290 375 C 352 375, 368 342, 422 342" class="edge-dlna"/>
+  <path d="M 290 469 C 352 469, 368 360, 422 360" class="edge-idle"/>
+
+  <!-- 连线：AudioHub -> 全屋输出（5 路） + 扩展占位（1 路） -->
+  <path d="M 670 288 C 726 288, 744 173, 798 173" class="edge-group"/>
+  <path d="M 670 306 C 726 306, 744 236, 798 236" class="edge-group"/>
+  <path d="M 670 324 C 726 324, 744 299, 798 299" class="edge-group"/>
+  <path d="M 670 342 C 726 342, 744 362, 798 362" class="edge-group"/>
+  <path d="M 670 360 C 726 360, 744 425, 798 425" class="edge-group"/>
+  <path d="M 670 378 C 726 378, 744 511, 798 511" class="edge-idle"/>
+
+  <!-- 左侧：4 个输入源节点 -->
+  <g transform="translate(54, 158)">
+    <rect width="236" height="58" class="node node-airplay"/>
+    <circle cx="16" cy="22" r="3.5" fill="#3b82f6" class="dot-live"/>
+    <text x="27" y="26" class="title">隔空播放 (ALAC)</text>
+    <text x="27" y="44" class="meta mono">44.1 kHz · 16-bit · 2ch</text>
+    <rect x="154" y="12" width="70" height="16" rx="4" fill="rgba(59,130,246,0.12)"/>
+    <text x="189" y="23.5" text-anchor="middle" fill="#3b82f6" font-size="9.5" font-weight="700" class="mono">AirPlay 1/2</text>
+    <circle cx="236" cy="29" r="3.5" fill="#3b82f6" stroke="#3b82f6" stroke-width="1.5"/>
+  </g>
+
+  <g transform="translate(54, 252)">
+    <rect width="236" height="58" class="node node-miplay"/>
+    <circle cx="16" cy="22" r="3.5" fill="#f97316"/>
+    <text x="27" y="26" class="title">小米妙播 (AAC)</text>
+    <text x="27" y="44" class="meta mono">48 kHz · 256K · 2ch</text>
+    <rect x="154" y="12" width="70" height="16" rx="4" fill="rgba(249,115,22,0.12)"/>
+    <text x="189" y="23.5" text-anchor="middle" fill="#f97316" font-size="9.5" font-weight="700" class="mono">MiPlay</text>
+    <circle cx="236" cy="29" r="3.5" fill="#f97316" stroke="#f97316" stroke-width="1.5"/>
+  </g>
+
+  <g transform="translate(54, 346)">
+    <rect width="236" height="58" class="node node-dlna"/>
+    <circle cx="16" cy="22" r="3.5" fill="#a855f7"/>
+    <text x="27" y="26" class="title">DLNA (FLAC)</text>
+    <text x="27" y="44" class="meta mono">192 kHz · 24-bit · 5.1ch</text>
+    <rect x="154" y="12" width="70" height="16" rx="4" fill="rgba(168,85,247,0.12)"/>
+    <text x="189" y="23.5" text-anchor="middle" fill="#a855f7" font-size="9.5" font-weight="700" class="mono">DLNA</text>
+    <circle cx="236" cy="29" r="3.5" fill="#a855f7" stroke="#a855f7" stroke-width="1.5"/>
+  </g>
+
+  <g transform="translate(54, 440)">
+    <rect width="236" height="58" class="node"/>
+    <circle cx="16" cy="22" r="3.5" fill="#566371" opacity="0.45"/>
+    <text x="27" y="26" class="title">安卓控制中心</text>
+    <text x="27" y="44" class="meta mono">快捷磁贴直连 · 系统音频流转</text>
+    <rect x="154" y="12" width="70" height="16" rx="4" fill="rgba(86,99,113,0.12)"/>
+    <text x="189" y="23.5" text-anchor="middle" fill="#566371" font-size="9.5" font-weight="700">测试中</text>
+    <circle cx="236" cy="29" r="3.5" fill="#fffcf7" stroke="rgba(23,33,43,0.18)" stroke-width="1.5"/>
+  </g>
+
+  <!-- 中间：AudioHub 节点（3 个同款小卡片 + 圆润纯色频谱） -->
+  <g transform="translate(422, 206)">
+    <rect width="248" height="254" class="node node-hub"/>
+    <circle cx="0" cy="127" r="3.5" fill="#237a57" stroke="#237a57" stroke-width="1.5"/>
+    <circle cx="248" cy="127" r="3.5" fill="#237a57" stroke="#237a57" stroke-width="1.5"/>
+
+    <circle cx="16" cy="24" r="3.5" fill="#237a57" class="dot-live"/>
+    <text x="27" y="28" class="title">MiXPlay 隔空妙播</text>
+    <text x="234" y="27" text-anchor="end" fill="#237a57" font-size="10.5" font-weight="600" class="mono">5 端订阅</text>
+
+    <!-- 小卡片 1：高亮核心规格 -->
+    <rect x="12" y="42" width="224" height="46" class="subblock"/>
+    <text x="22" y="60" fill="#db5f28" font-size="11.5" font-weight="700" class="mono">44.1 kHz · 16-bit · 2ch</text>
+    <text x="22" y="77" class="meta">跨协议无损桥接 · 统一中转分发</text>
+
+    <!-- 小卡片 2：打破品牌生态壁垒 -->
+    <rect x="12" y="96" width="224" height="46" class="subblock"/>
+    <text x="22" y="114" fill="#17212b" font-size="11" font-weight="600">打破生态壁垒</text>
+    <text x="22" y="131" class="meta">AirPlay ➡️ 小爱，妙播 ➡️ HomePod</text>
+
+    <!-- 小卡片 3：跨品牌全屋背景音乐 -->
+    <rect x="12" y="150" width="224" height="46" class="subblock"/>
+    <text x="22" y="168" fill="#17212b" font-size="11" font-weight="600">全屋背景音乐</text>
+    <text x="22" y="185" class="meta">单播独立推流 · 多端混搭一起响</text>
+
+    <!-- 纯净圆润频谱动效 -->
+    <g transform="translate(36, 212)">
+      <rect x="0"   y="14" width="5.5" height="10" rx="2.75" class="eq-bar"><animate attributeName="height" values="10;22;7;18;10" dur="2.6s" repeatCount="indefinite"/><animate attributeName="y" values="14;2;17;6;14" dur="2.6s" repeatCount="indefinite"/></rect>
+      <rect x="10"  y="6"  width="5.5" height="18" rx="2.75" class="eq-bar"><animate attributeName="height" values="18;8;24;12;18" dur="2.2s" repeatCount="indefinite"/><animate attributeName="y" values="6;16;0;12;6" dur="2.2s" repeatCount="indefinite"/></rect>
+      <rect x="20"  y="18" width="5.5" height="6"  rx="2.75" class="eq-bar"><animate attributeName="height" values="6;16;22;8;6" dur="2.9s" repeatCount="indefinite"/><animate attributeName="y" values="18;8;2;16;18" dur="2.9s" repeatCount="indefinite"/></rect>
+      <rect x="30"  y="8"  width="5.5" height="16" rx="2.75" class="eq-bar"><animate attributeName="height" values="16;24;10;20;16" dur="2.4s" repeatCount="indefinite"/><animate attributeName="y" values="8;0;14;4;8" dur="2.4s" repeatCount="indefinite"/></rect>
+      <rect x="40"  y="4"  width="5.5" height="20" rx="2.75" class="eq-bar"><animate attributeName="height" values="20;9;17;24;20" dur="2.1s" repeatCount="indefinite"/><animate attributeName="y" values="4;15;7;0;4" dur="2.1s" repeatCount="indefinite"/></rect>
+      <rect x="50"  y="10" width="5.5" height="14" rx="2.75" class="eq-bar"><animate attributeName="height" values="14;22;6;16;14" dur="2.7s" repeatCount="indefinite"/><animate attributeName="y" values="10;2;18;8;10" dur="2.7s" repeatCount="indefinite"/></rect>
+      <rect x="60"  y="7"  width="5.5" height="17" rx="2.75" class="eq-bar"><animate attributeName="height" values="17;7;23;11;17" dur="2.3s" repeatCount="indefinite"/><animate attributeName="y" values="7;17;1;13;7" dur="2.3s" repeatCount="indefinite"/></rect>
+      <rect x="70"  y="15" width="5.5" height="9"  rx="2.75" class="eq-bar"><animate attributeName="height" values="9;20;12;24;9" dur="3.0s" repeatCount="indefinite"/><animate attributeName="y" values="15;4;12;0;15" dur="3.0s" repeatCount="indefinite"/></rect>
+      <rect x="80"  y="18" width="5.5" height="6"  rx="2.75" class="eq-bar"><animate attributeName="height" values="6;18;9;21;6" dur="2.5s" repeatCount="indefinite"/><animate attributeName="y" values="18;6;15;3;18" dur="2.5s" repeatCount="indefinite"/></rect>
+      <rect x="90"  y="5"  width="5.5" height="19" rx="2.75" class="eq-bar"><animate attributeName="height" values="19;8;24;13;19" dur="2.0s" repeatCount="indefinite"/><animate attributeName="y" values="5;16;0;11;5" dur="2.0s" repeatCount="indefinite"/></rect>
+      <rect x="100" y="9"  width="5.5" height="15" rx="2.75" class="eq-bar"><animate attributeName="height" values="15;23;7;17;15" dur="2.8s" repeatCount="indefinite"/><animate attributeName="y" values="9;1;17;7;9" dur="2.8s" repeatCount="indefinite"/></rect>
+      <rect x="110" y="6"  width="5.5" height="18" rx="2.75" class="eq-bar"><animate attributeName="height" values="18;10;22;6;18" dur="2.35s" repeatCount="indefinite"/><animate attributeName="y" values="6;14;2;18;6" dur="2.35s" repeatCount="indefinite"/></rect>
+      <rect x="120" y="4"  width="5.5" height="20" rx="2.75" class="eq-bar"><animate attributeName="height" values="20;11;24;8;20" dur="2.55s" repeatCount="indefinite"/><animate attributeName="y" values="4;13;0;16;4" dur="2.55s" repeatCount="indefinite"/></rect>
+      <rect x="130" y="12" width="5.5" height="12" rx="2.75" class="eq-bar"><animate attributeName="height" values="12;24;8;19;12" dur="2.25s" repeatCount="indefinite"/><animate attributeName="y" values="12;0;16;5;12" dur="2.25s" repeatCount="indefinite"/></rect>
+      <rect x="140" y="18" width="5.5" height="6"  rx="2.75" class="eq-bar"><animate attributeName="height" values="6;17;22;9;6" dur="2.75s" repeatCount="indefinite"/><animate attributeName="y" values="18;7;2;15;18" dur="2.75s" repeatCount="indefinite"/></rect>
+      <rect x="150" y="8"  width="5.5" height="16" rx="2.75" class="eq-bar"><animate attributeName="height" values="16;22;9;24;16" dur="2.15s" repeatCount="indefinite"/><animate attributeName="y" values="8;2;15;0;8" dur="2.15s" repeatCount="indefinite"/></rect>
+      <rect x="160" y="13" width="5.5" height="11" rx="2.75" class="eq-bar"><animate attributeName="height" values="11;21;6;16;11" dur="2.65s" repeatCount="indefinite"/><animate attributeName="y" values="13;3;18;8;13" dur="2.65s" repeatCount="indefinite"/></rect>
+      <rect x="170" y="10" width="5.5" height="14" rx="2.75" class="eq-bar"><animate attributeName="height" values="14;6;20;10;14" dur="2.45s" repeatCount="indefinite"/><animate attributeName="y" values="10;18;4;14;10" dur="2.45s" repeatCount="indefinite"/></rect>
+    </g>
+  </g>
+
+  <!-- 右侧：全屋播放虚线框（5 类核心输出端） -->
+  <g transform="translate(788, 134)">
+    <rect width="276" height="332" class="group-box"/>
+    <rect x="12" y="-8" width="124" height="16" rx="4" fill="#fffdf9"/>
+    <text x="18" y="3" fill="#06b6d4" font-size="10" font-weight="700" class="mono">全屋播放 · group_all</text>
+
+    <!-- 1. 服务端本机声卡 -->
+    <g transform="translate(10, 14)">
+      <rect width="256" height="50" class="node node-group"/>
+      <circle cx="0" cy="25" r="3.5" fill="#06b6d4" stroke="#06b6d4" stroke-width="1.5"/>
+      <circle cx="16" cy="22" r="3.5" fill="#06b6d4" class="dot-live"/>
+      <text x="27" y="23" class="title">服务端声卡直通</text>
+      <text x="27" y="39" class="meta mono">NAS、Arm 盒子➕普通有线音箱</text>
+      <text x="244" y="23" text-anchor="end" fill="#06b6d4" font-size="10.5" class="mono">-900ms</text>
+    </g>
+
+    <!-- 2. 串流节点音箱 -->
+    <g transform="translate(10, 77)">
+      <rect width="256" height="50" class="node node-group"/>
+      <circle cx="0" cy="25" r="3.5" fill="#06b6d4" stroke="#06b6d4" stroke-width="1.5"/>
+      <circle cx="16" cy="22" r="3.5" fill="#06b6d4" class="dot-live"/>
+      <text x="27" y="23" class="title">网页音箱 Pod</text>
+      <text x="27" y="39" class="meta mono">可视化播放页 · 全屋播放遥控器</text>
+      <text x="244" y="23" text-anchor="end" fill="#06b6d4" font-size="10.5" class="mono">-600ms</text>
+    </g>
+
+    <!-- 3. 小爱音箱集群 -->
+    <g transform="translate(10, 140)">
+      <rect width="256" height="50" class="node node-group"/>
+      <circle cx="0" cy="25" r="3.5" fill="#06b6d4" stroke="#06b6d4" stroke-width="1.5"/>
+      <circle cx="16" cy="22" r="3.5" fill="#06b6d4" class="dot-live"/>
+      <text x="27" y="23" class="title">小米小爱音箱</text>
+      <text x="27" y="39" class="meta mono">全屋同步基准 · 云端 API 调度</text>
+      <text x="244" y="23" text-anchor="end" fill="#06b6d4" font-size="10.5" class="mono">auto</text>
+    </g>
+
+    <!-- 4. 第三方 DLNA 音箱 -->
+    <g transform="translate(10, 203)">
+      <rect width="256" height="50" class="node node-group"/>
+      <circle cx="0" cy="25" r="3.5" fill="#06b6d4" stroke="#06b6d4" stroke-width="1.5"/>
+      <circle cx="16" cy="22" r="3.5" fill="#06b6d4" class="dot-live"/>
+      <text x="27" y="23" class="title">DLNA 音箱</text>
+      <text x="27" y="39" class="meta mono">第三方准入体检 · 局域网直推</text>
+      <text x="244" y="23" text-anchor="end" fill="#06b6d4" font-size="10.5" class="mono">-700ms</text>
+    </g>
+
+    <!-- 5. 正版 AirPlay 音箱 -->
+    <g transform="translate(10, 266)">
+      <rect width="256" height="50" class="node node-group"/>
+      <circle cx="0" cy="25" r="3.5" fill="#06b6d4" stroke="#06b6d4" stroke-width="1.5"/>
+      <circle cx="16" cy="22" r="3.5" fill="#06b6d4" class="dot-live"/>
+      <text x="27" y="23" class="title">AirPlay 认证音箱</text>
+      <text x="27" y="39" class="meta mono">ATV / HomePod · RAOP 直推</text>
+      <text x="244" y="23" text-anchor="end" fill="#06b6d4" font-size="10.5" class="mono">auto</text>
+    </g>
+  </g>
+
+  <!-- 右侧下方独立节点：更多音箱扩展占位 -->
+  <g transform="translate(798, 486)">
+    <rect width="256" height="50" class="node"/>
+    <circle cx="0" cy="25" r="3.5" fill="#fffcf7" stroke="rgba(23,33,43,0.18)" stroke-width="1.5"/>
+    <circle cx="16" cy="22" r="3.5" fill="#566371" opacity="0.45"/>
+    <text x="27" y="23" class="title">更多房间串流节点</text>
+    <text x="27" y="39" class="meta mono">传统音箱、安卓 APK · 持续扩展接入</text>
+  </g>
+</svg>
