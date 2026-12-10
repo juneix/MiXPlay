@@ -20,7 +20,7 @@
 <br/>
 
 <a href="#-功能特色"><img src="./img/nav-features.svg" height="34" alt="功能特色"></a>
-<a href="#-你适合怎么玩"><img src="./img/nav-play.svg" height="34" alt="玩法场景"></a>
+<a href="#-玩法场景"><img src="./img/nav-play.svg" height="34" alt="玩法场景"></a>
 <a href="#-快速开始"><img src="./img/nav-install.svg" height="34" alt="快速开始"></a>
 <a href="#-协议对比"><img src="./img/nav-compare.svg" height="34" alt="协议对比"></a>
 <a href="./speaker.md"><img src="./img/nav-speakers.svg" height="34" alt="支持音箱"></a>
@@ -54,8 +54,11 @@ MiXPlay（隔空妙播）是一个面向局域网的`开放式音频中枢`，�
 </tr>
 </table>
 
+## 🎯 玩法场景
 
-## 🎯 你适合怎么玩？
+MiXPlay 与苹果、小米公司无关，作为局域网音频中枢必须运行`服务端`(推荐 NAS、Arm 盒子)，覆盖多种音频协议和音箱设备，可玩性强但不适合所有人。
+
+### 1. 你适合怎么玩？
 
 <img src="./img/pipeline.svg" alt="MiXPlay 音频链路" width="100%">
 
@@ -64,11 +67,40 @@ MiXPlay（隔空妙播）是一个面向局域网的`开放式音频中枢`，�
 | 家里有什么设备 | 推荐玩法 | 实际体验 |
 | :--- | :--- | :--- |
 | **NAS➕有线音箱** | **三协议兼容** | 支持隔空播放、小米妙播、DLNA 输入源，比`shairport-sync` 适用面更广 |
-| **小米 / DLNA 音箱** | **变身 AirPlay** | 每台音箱 1v1 桥接为 AirPlay 设备，专为苹果用户设计，安卓可用第三方工具兼容 |
+| **小米 / DLNA 音箱** | **变身 AirPlay / 系统直传** | 苹果控制中心 1v1 直连；安卓用手机助手免蓝牙系统级无损直传（仅投正版 AirPlay 音箱推荐下方独立发射器） |
 | **多品牌手机➕音箱** | **全屋背景音乐⭐** | 打破生态壁垒，混搭小爱、HomePod、DLNA、声卡与网页音箱一起响，自动对齐延迟 |
 
-MiXPlay 与苹果、小米公司无关，作为局域网音频中枢必须运行`服务端`(推荐 NAS、Arm 盒子)，覆盖多种音频协议和音箱设备，可玩性强但不适合所有人。
+```mermaid
+flowchart LR
+    Apple["🍎 苹果设备<br/>(原生缺小米/DLNA 入口)"] -->|免费 1V1 桥接| Hub["MiXPlay 音频中枢"]
+    Android["🤖 安卓设备<br/>(小爱/DLNA 缺系统级直传)"] -->|手机助手 1V1 内录| Hub
+    Hub -->|免费单播| Free["🔊 本机声卡 · 小米 · DLNA"]
+    Hub -->|Pro 全屋聚合| Pro["🏠 全屋多端同步<br/>(含正版 AirPlay 音箱 · 网页音箱)"]
+```
+
+
 > 💡 MiXPlay 主打常见协议与国内生态互联；如果你想折腾更专业的多房间同步或全能音乐库，推荐尝试 [Snapcast](https://github.com/badaix/snapcast) 或 [Music Assistant](https://www.music-assistant.io/)。
+
+### 2. 跨生态支持
+
+**音质格式**
+- **CD 级无损规格**：中枢统一以 `44.1kHz / 16bit` 立体声流转，音频输出均不做二次有损压缩
+- **音源决定上限**：无损音源直出，低码率 MP3 不会假升级，Hi-Res 或多声道下混为立体声
+- **小爱直连点播**：支持 `.mp3` / `.flac` / `.m4a` / `.wav` / `.m3u8` 在线直链，由音箱硬件自行拉取解码
+
+**同步生态**
+- **生态完善度**：🍎 苹果 > 🌾 小米 > 🤖其他安卓 > 🪟  Win
+- **同步可控度**：服务端声卡 > 自研节点 (⌛️规划中) > DLNA > 小米音箱
+- **全屋对齐原理**：小米音箱受云端 API 与机身缓冲影响最慢，以其为基准让快端“等一等”
+- **同步延迟局限**：跨协议对齐约 50~150ms 偏差，适合全屋背景音乐，不建议游戏观影
+- **DLNA 双模式**：支持单播变 AirPlay，也支持全屋播放并手动微调延迟
+- **小米妙播限制⚠️**：单机单 IP 仅能模拟 1 个妙播端（普通模式直出声卡，全屋模式带动全屋）
+
+> 🤖 特殊玩法
+> - **接收端**：安卓使用 [FusionPlay-Android](https://github.com/rosienosiesie/FusionPlay-Android)，支持 AirPlay 2、小米妙播、DLNA 接收功能
+> - **发射端**：
+>   - 安卓使用 [centuryplay](https://github.com/g8row/centuryplay)，安卓 10+ 支持串流系统音频到 AirPlay 音箱
+>   - 鸿蒙使用 [音桥·阿西西](https://appgallery.huawei.com/app/detail?id=cn.axi.audio)，支持串流系统音频到 AirPlay 音箱
 
 ## 🖼️ 界面预览
 
@@ -136,7 +168,7 @@ MiXPlay 目前支持以下主流平台和架构：
 | Windows | ✅ | ❌ |
 
 ### 1、NAS（飞牛 & Docker）
-飞牛商店【🔍MiXPlay - 隔空妙播】，其他 NAS 可使用 Docker 版
+飞牛 NAS 在应用中心搜【🔍MiXPlay - 隔空妙播】，其他 NAS 可使用 Docker 版。
 > 2026.12.6 飞牛商店审核中，可加群获取内测版 fpk 文件手动安装
 
 ```yaml
@@ -194,22 +226,7 @@ uv tool install --python 3.12 mixplay-hub
 
 ## 📊 协议对比
 
-### 1. 音频同步体验说明
-
-**音质与格式**
-- **CD 级无损规格**：中枢统一以 `44.1kHz / 16bit` 立体声流转，音频输出均不做二次有损压缩
-- **音源决定上限**：无损音源直出，低码率 MP3 不会假升级，Hi-Res 或多声道下混为立体声
-- **小爱直连点播**：支持 `.mp3` / `.flac` / `.m4a` / `.wav` / `.m3u8` 在线直链，由音箱硬件自行拉取解码
-
-**同步与生态**
-- **生态完善度**：🍎 苹果 > 🌾 小米 > 🤖其他安卓 > 🪟  Win
-- **同步可控度**：服务端声卡 > 自研节点 (⌛️规划中) > DLNA > 小米音箱
-- **全屋对齐原理**：小米音箱受云端 API 与机身缓冲影响最慢，系统自动以其为基准让快端“等一等”
-- **同步延迟局限**：跨品牌对齐约有 50~150ms 偏差，适合多房间背景音乐，不建议作为零延迟观影音箱等
-- **DLNA 双模式**：支持单播变 AirPlay，也支持全屋播放并手动微调延迟
-- **小米妙播限制⚠️**：单机单 IP 仅能模拟 1 个妙播端（普通模式直出声卡，全屋模式带动全屋）
-
-### 2. 与系统级原生协议对比
+### 1. 系统级原生协议
 
 | 对比维度 | MiXPlay | AirPlay 1 | AirPlay 2 | 小米妙播 | DLNA |
 | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -223,7 +240,7 @@ uv tool install --python 3.12 mixplay-hub
 
 > 🔊 **MiXPlay 支持音箱列表** ➡️ [点我跳转查看](./speaker.md)
 
-### 3. 与第三方音频方案对比
+### 2. 第三方音频方案
 
 | 对比维度 | MiXPlay | Snapcast | Music Assistant | OwnTone |
 | :---: | :---: | :---: | :---: | :---: |
@@ -238,13 +255,7 @@ uv tool install --python 3.12 mixplay-hub
 | **媒体库管理** | ❌ | ❌ | ✅ 多平台聚合 | ☑️ 自建媒体库 |
 | **同步精度** | 约 50~150ms | < 1ms | < 2ms | 约 5~50ms |
 
-> 💡 追求亚毫秒专业同步推荐 **Snapcast**，需要完整音乐库与插件生态推荐 **Music Assistant**。
-
-### 🤖 扩展玩法
-- **接收端**：安卓使用 [FusionPlay-Android](https://github.com/rosienosiesie/FusionPlay-Android)，支持 AirPlay 2、小米妙播、DLNA 接收功能
-- **发射端**：
-  - 安卓使用 [centuryplay](https://github.com/g8row/centuryplay)，安卓 10+ 支持串流系统音频到 AirPlay 音箱
-  - 鸿蒙使用 [音桥·阿西西](https://appgallery.huawei.com/app/detail?id=cn.axi.audio)，支持串流系统音频到 AirPlay 音箱
+> 💡 追求亚毫秒专业同步推荐 **Snapcast**，需要完整音乐库与插件生态推荐 **Music Assistant**
 
 ---
 
@@ -278,7 +289,7 @@ uv tool install --python 3.12 mixplay-hub
 - **小米妙播（MiPlay）**：[FusionPlay-Android](https://github.com/rosienosiesie/FusionPlay-Android) (AGPL-3.0)
 - **隔空播放（AirPlay）**：[shairplay-rust](https://github.com/metaneutrons/shairplay-rust) (LGPL-3.0)
 
-> **💡 灵感与思路参考**：
+> **💡 灵感与思路参考**：  
 > 本项目在开发与设计过程中，还参考了以下社区项目的思路并进行了重构与自用优化，在此特别致谢：
 > - [MiAir](https://github.com/KiriChen-Wind/MiAir) / [miair-next](https://github.com/deerwan/miair-next) / [XiaoMusic](https://github.com/hanxi/xiaomusic)
 

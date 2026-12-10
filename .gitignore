@@ -1,5 +1,6 @@
 .DS_Store
 .cloudflare/
-test/
 .codeartsdoer/
-changelog.md
+.security/
+test/
+AGENTS.md
