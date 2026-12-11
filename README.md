@@ -43,8 +43,8 @@ MiXPlay（隔空妙播）是一个面向局域网的`开放式音频中枢`，�
 <td width="33%" valign="top"><h3>🏠 音乐串流</h3>普通音箱独立推流，全屋音箱同步播放</td>
 </tr>
 <tr>
-<td width="33%" valign="top"><h3>🎚️ 节点热切换</h3>音箱随时进出家庭分组、切换声道</td>
-<td width="33%" valign="top"><h3>🌐 网页音箱</h3>浏览器变身副音箱、全屋播放遥控器</td>
+<td width="33%" valign="top"><h3>🤖 安卓助手</h3>控制中心系统级入口，系统音频投射</td>
+<td width="33%" valign="top"><h3>🌐 网页音箱</h3>旧平板变壁画音箱、全屋遥控器</td>
 <td width="33%" valign="top"><h3>⚡ 轻装上阵</h3>Python + Rust 原生桥接，低延迟轻负载</td>
 </tr>
 <tr>
@@ -67,7 +67,9 @@ MiXPlay 与苹果、小米公司无关，作为局域网音频中枢必须运行
 | 家里有什么设备 | 推荐玩法 | 实际体验 |
 | :--- | :--- | :--- |
 | **NAS➕有线音箱** | **三协议兼容** | 支持隔空播放、小米妙播、DLNA 输入源，比`shairport-sync` 适用面更广 |
-| **小米 / DLNA 音箱** | **变身 AirPlay / 系统直传** | 苹果控制中心 1v1 直连；安卓用手机助手免蓝牙系统级无损直传（仅投正版 AirPlay 音箱推荐下方独立发射器） |
+| **小爱 / DLNA 音箱** | **变身 AirPlay** | 苹果原生控制，安卓助手直连 |
+| **苹果、小米手机** | **系统原生入口** | 控制中心切换隔空播放或小米妙播设备 |
+| **安卓手机** | **MiXPlay 助手** | 控制中心添加快捷入口，和苹果小米一样的体验 |
 | **多品牌手机➕音箱** | **全屋背景音乐⭐** | 打破生态壁垒，混搭小爱、HomePod、DLNA、声卡与网页音箱一起响，自动对齐延迟 |
 
 > 💡 MiXPlay 主打常见协议与国内生态互联；如果你想折腾更专业的多房间同步或全能音乐库，推荐尝试 [Snapcast](https://github.com/badaix/snapcast) 或 [Music Assistant](https://www.music-assistant.io/)。
@@ -117,8 +119,8 @@ MiXPlay 与苹果、小米公司无关，作为局域网音频中枢必须运行
 <table>
 <thead>
 <tr>
-<th width="50%" align="center">苹果</th>
-<th width="50%" align="center">小米</th>
+<th width="50%" align="center">苹果隔空播放</th>
+<th width="50%" align="center">小米妙播</th>
 </tr>
 </thead>
 <tbody>
@@ -134,14 +136,14 @@ MiXPlay 与苹果、小米公司无关，作为局域网音频中枢必须运行
 <table>
 <thead>
 <tr>
+<th width="50%" align="center">安卓助手（控制中心</th>
 <th width="50%" align="center">网页音箱</th>
-<th width="50%" align="center">全屋遥控器</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td width="50%" align="center" valign="middle"><img src="./img/pod-2.webp" alt="安卓助手" width="153"/></td>
 <td width="50%" align="center" valign="middle"><img src="./img/pod-1.webp" alt="网页音箱" width="368"/></td>
-<td width="50%" align="center" valign="middle"><img src="./img/pod-2.webp" alt="全屋遥控器" width="153"/></td>
 </tr>
 </tbody>
 </table>
