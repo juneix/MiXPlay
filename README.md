@@ -70,15 +70,6 @@ MiXPlay 与苹果、小米公司无关，作为局域网音频中枢必须运行
 | **小米 / DLNA 音箱** | **变身 AirPlay / 系统直传** | 苹果控制中心 1v1 直连；安卓用手机助手免蓝牙系统级无损直传（仅投正版 AirPlay 音箱推荐下方独立发射器） |
 | **多品牌手机➕音箱** | **全屋背景音乐⭐** | 打破生态壁垒，混搭小爱、HomePod、DLNA、声卡与网页音箱一起响，自动对齐延迟 |
 
-```mermaid
-flowchart LR
-    Apple["🍎 苹果设备<br/>(原生缺小米/DLNA 入口)"] -->|免费 1V1 桥接| Hub["MiXPlay 音频中枢"]
-    Android["🤖 安卓设备<br/>(小爱/DLNA 缺系统级直传)"] -->|手机助手 1V1 内录| Hub
-    Hub -->|免费单播| Free["🔊 本机声卡 · 小米 · DLNA"]
-    Hub -->|Pro 全屋聚合| Pro["🏠 全屋多端同步<br/>(含正版 AirPlay 音箱 · 网页音箱)"]
-```
-
-
 > 💡 MiXPlay 主打常见协议与国内生态互联；如果你想折腾更专业的多房间同步或全能音乐库，推荐尝试 [Snapcast](https://github.com/badaix/snapcast) 或 [Music Assistant](https://www.music-assistant.io/)。
 
 ### 2. 跨生态支持
